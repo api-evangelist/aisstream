@@ -1,4 +1,4 @@
-# AISStream (aisstream)
+# AISStream
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -64,125 +64,128 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-AISStream.io is a **free** service that streams global **real-time AIS**
-(Automatic Identification System) vessel-tracking data over a **WebSocket**.
+AISStream.io is a free service that streams global real-time AIS (Automatic Identification System) vessel-tracking data over a WebSocket. Clients register for a free API key, open a secure WebSocket to "wss://stream.aisstream.io/v0/stream", and send a JSON subscription message declaring one or more geographic bounding boxes plus optional MMSI and message-type filters. The server then pushes a continuous stream of AIS messages - PositionReport, ShipStaticData, and the full set of ITU-R M.1371 message types - each wrapped in an envelope carrying MessageType, MetaData, and the decoded Message. There is no REST API; the service is WebSocket-only.
 
-**Access model, up front:**
+**Areas:** Vessel Tracking · AIS · Maritime · Ship Tracking · Real-Time Data · WebSocket · Streaming · Ships · Maritime Data · Location · Real-Time
 
-- **WebSocket-only.** There is **no REST API**. The single product surface is a
-  secure WebSocket at `wss://stream.aisstream.io/v0/stream`.
-- **Free.** The stream is provided at no cost. You obtain a free **API key** by
-  registering at [aisstream.io](https://aisstream.io/).
-- **How it works.** Connect, then send one JSON **subscription message** within
-  3 seconds. It carries your `APIKey`, one or more geographic `BoundingBoxes`,
-  and optional `FiltersShipMMSI` and `FilterMessageTypes`. The server then
-  pushes a continuous stream of AIS messages until you close the socket.
-- **API key placement.** The key goes in the `APIKey` field of the subscription
-  **message body** - not in an HTTP header.
+## AISStream on APIs.io
 
-**APIs.json:** [https://raw.githubusercontent.com/api-evangelist/aisstream/refs/heads/main/apis.yml](https://raw.githubusercontent.com/api-evangelist/aisstream/refs/heads/main/apis.yml)
+Everything profiled for AISStream is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/aisstream/](https://apis.io/providers/aisstream/)** — or go straight to one of the APIs or properties below.
 
-## Tags
+### APIs (1)
 
-- Vessel Tracking
-- AIS
-- Maritime
-- Ship Tracking
-- Real-Time Data
-- WebSocket
-- Streaming
-- Ships
-- Maritime Data
-- Location
+- [AISStream AIS Stream API](https://apis.io/apis/aisstream/aisstream-ais-stream-api/) — Real-time global AIS vessel-tracking stream delivered over a single WebSocket at "wss://stream.aisstream.io/v0/stream". The client connects, sends a JSON…
 
-## Timestamps
+### Published properties
 
-- **Created:** 2026-07-12
-- **Modified:** 2026-07-12
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-## APIs
+#### AsyncAPI (1)
 
-### AISStream AIS Stream API
+Event-driven and webhook contracts.
 
-Real-time global AIS vessel-tracking stream delivered over a single WebSocket at
-`wss://stream.aisstream.io/v0/stream`. The client connects, sends a JSON
-subscription message (`APIKey` plus `BoundingBoxes` and optional
-`FiltersShipMMSI` and `FilterMessageTypes`), and receives a continuous feed of
-AIS messages - each an envelope with `MessageType`, a free-form `MetaData`
-object, and the decoded `Message` keyed by its type (`PositionReport`,
-`ShipStaticData`, and the rest of the ITU-R M.1371 message set).
+- [AISStream Real-Time AIS Stream (WebSocket)](https://apis.io/asyncapis/aisstream/aisstream-asyncapi/)
 
-- **Human URL:** [https://aisstream.io/documentation](https://aisstream.io/documentation)
-- **Base URL (WebSocket):** `wss://stream.aisstream.io/v0/stream`
+#### Event channels (1)
 
-#### Tags
+Individual events and webhooks the provider emits.
 
-- AIS
-- Vessel Tracking
-- WebSocket
-- Streaming
-- Real-Time Data
+- [/v0/stream](https://apis.io/channels/aisstream/v0-stream/)
 
-#### Properties
+#### Collections (1)
 
-- [Documentation](https://aisstream.io/documentation)
-- [API Reference](https://aisstream.io/documentation)
-- [AsyncAPI](asyncapi/aisstream-asyncapi.yml) — [AsyncAPI Specification](https://www.asyncapi.com/docs/reference/specification/latest)
-- [Postman Collection](collections/aisstream.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/aisstream.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-- [Source Code](https://github.com/aisstream/ais-message-models) — official AIS message models
-- [SDK / Examples](https://github.com/aisstream/example) — example clients in many languages
+Postman and Open Collection request collections.
 
-## Subscription message
+- [AISStream AIS Stream API (WebSocket)](https://apis.io/collections/aisstream/open-aisstream/)
 
-```json
-{
-  "APIKey": "<YOUR API KEY>",
-  "BoundingBoxes": [[[-90.0, -180.0], [90.0, 180.0]]],
-  "FiltersShipMMSI": ["368207620", "367719770"],
-  "FilterMessageTypes": ["PositionReport", "ShipStaticData"]
-}
-```
+#### Governance rules (1)
 
-Each bounding box is two `[latitude, longitude]` corner pairs. `APIKey` and
-`BoundingBoxes` are required; `FiltersShipMMSI` and `FilterMessageTypes` are
-optional.
+Spectral rulesets for the provider's contracts.
 
-## Received message envelope
+- [AISStream — asyncapi rules](https://apis.io/rules/aisstream/aisstream-asyncapi-spectral-rules/)
 
-```json
-{
-  "MessageType": "PositionReport",
-  "MetaData": { "MMSI": 368207620, "ShipName": "EXAMPLE VESSEL", "latitude": 25.702, "longitude": -80.101, "time_utc": "..." },
-  "Message": { "PositionReport": { "UserID": 368207620, "Latitude": 25.702, "Longitude": -80.101, "Sog": 12.3, "Cog": 180.5 } }
-}
-```
+#### Security (2)
 
-Check `MessageType` to know which decoded payload is present under `Message`.
+Authentication, trust centre, and vulnerability disclosure.
 
-## AIS message types
+- [Aisstream Authentication](https://apis.io/security/aisstream/aisstream-authentication/)
+- [Aisstream Domain Security](https://apis.io/security/aisstream/aisstream-domain-security/)
 
-`PositionReport`, `UnknownMessage`, `AddressedSafetyMessage`,
-`AddressedBinaryMessage`, `AidsToNavigationReport`, `AssignedModeCommand`,
-`BaseStationReport`, `BinaryAcknowledge`, `BinaryBroadcastMessage`,
-`ChannelManagement`, `CoordinatedUTCInquiry`, `DataLinkManagementMessage`,
-`DataLinkManagementMessageData`, `ExtendedClassBPositionReport`,
-`GroupAssignmentCommand`, `GnssBroadcastBinaryMessage`, `Interrogation`,
-`LongRangeAisBroadcastMessage`, `MultiSlotBinaryMessage`,
-`SafetyBroadcastMessage`, `ShipStaticData`, `SingleSlotBinaryMessage`,
-`StandardClassBPositionReport`, `StandardSearchAndRescueAircraftReport`,
-`StaticDataReport`.
+#### Plans and pricing (1)
 
-## Common Properties
+Published plans, tiers and prices.
 
-- [GitHub Organization](https://github.com/aisstream)
+- [Aisstream Plans Pricing](https://apis.io/plans/aisstream/aisstream-plans-pricing/)
+
+#### Rate limits (1)
+
+Published request limits.
+
+- [Aisstream Rate Limits](https://apis.io/rate-limits/aisstream/aisstream-rate-limits/)
+
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [Aisstream Finops](https://apis.io/finops/aisstream/aisstream-finops/)
+
+## Where to find this API
+
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
+
 - [Website](https://aisstream.io)
 - [Documentation](https://aisstream.io/documentation)
-- [Plans](plans/aisstream-plans-pricing.yml)
-- [Rate Limits](rate-limits/aisstream-rate-limits.yml)
-- [Fin Ops](finops/aisstream-finops.yml)
+- [GitHub](https://github.com/aisstream)
 
-## Maintainers
+## API Evangelist rating
 
-**FN:** Kin Lane
-**Email:** kin@apievangelist.com
+**Kin Score 28.9** — thin · rubric 0.24.0 · scored 2026-10-17
+
+| Facet | Score |
+|---|---|
+| Discoverability | 66.1 |
+| Contract quality | 43.8 |
+| Contract governance | 11.4 |
+| Operational transparency | 10.5 |
+| Developer ergonomics | 40.0 |
+| Access clarity | 5.3 |
+
+**Agent readiness 17.2** — agent-aware
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | yes |
+| Agentic Access | — |
+| Reversibility Documented | — |
+| MCP Server | — |
+| Auth Clarity | bearer (partial credit) |
+| Idempotency | — |
+| Error Semantics | — |
+| OpenAPI Examples | — |
+| Rate Limit Signal | derived (partial credit) |
+| Event Surface Described | derived (partial credit) |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | — |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
+
+**Regulatory alignment 11.8** — Horizontal (data, software, accessibility, platform)
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/aisstream/](https://apis.io/providers/aisstream/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for AISStream: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/aisstream/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
