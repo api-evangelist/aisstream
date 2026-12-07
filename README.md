@@ -64,7 +64,7 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-AISStream.io is a free service that streams global real-time AIS (Automatic Identification System) vessel-tracking data over a WebSocket. Clients register for a free API key, open a secure WebSocket to "wss://stream.aisstream.io/v0/stream", and send a JSON subscription message declaring one or more geographic bounding boxes plus optional MMSI and message-type filters. The server then pushes a continuous stream of AIS messages - PositionReport, ShipStaticData, and the full set of ITU-R M.1371 message types - each wrapped in an envelope carrying MessageType, MetaData, and the decoded Message. There is no REST API; the service is WebSocket-only.
+AISStream provides a free, real‑time maritime data service that streams global Automatic Identification System (AIS) vessel‑tracking information over a secure WebSocket endpoint. Users obtain an API key, connect to wss://stream.aisstream.io/v0/stream, and subscribe with geographic bounding boxes, optional MMSI filters, and message‑type selections. The platform continuously delivers decoded AIS messages—including position reports, ship static data, and the full suite of ITU‑R M.1371 message types—wrapped in a structured envelope. The service is WebSocket‑only, with no REST API, enabling developers to integrate live ship movement, accident monitoring, and cargo insights into applications.
 
 **Areas:** Vessel Tracking · AIS · Maritime · Ship Tracking · Real-Time Data · WebSocket · Streaming · Ships · Maritime Data · Location · Real-Time
 
@@ -108,26 +108,26 @@ Spectral rulesets for the provider's contracts.
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Aisstream Authentication](https://apis.io/security/aisstream/aisstream-authentication/)
-- [Aisstream Domain Security](https://apis.io/security/aisstream/aisstream-domain-security/)
+- [AISStream Authentication](https://apis.io/security/aisstream/aisstream-authentication/)
+- [AISStream Domain Security](https://apis.io/security/aisstream/aisstream-domain-security/)
 
 #### Plans and pricing (1)
 
 Published plans, tiers and prices.
 
-- [Aisstream Plans Pricing](https://apis.io/plans/aisstream/aisstream-plans-pricing/)
+- [AISStream Plans Pricing](https://apis.io/plans/aisstream/aisstream-plans-pricing/)
 
 #### Rate limits (1)
 
 Published request limits.
 
-- [Aisstream Rate Limits](https://apis.io/rate-limits/aisstream/aisstream-rate-limits/)
+- [AISStream Rate Limits](https://apis.io/rate-limits/aisstream/aisstream-rate-limits/)
 
 #### FinOps (1)
 
 What the API costs to run, by operation.
 
-- [Aisstream Finops](https://apis.io/finops/aisstream/aisstream-finops/)
+- [AISStream Finops](https://apis.io/finops/aisstream/aisstream-finops/)
 
 ## Where to find this API
 
@@ -135,11 +135,12 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://aisstream.io)
 - [Documentation](https://aisstream.io/documentation)
+- [Privacy policy](https://aisstream.io/privacypolicy)
 - [GitHub](https://github.com/aisstream)
 
 ## API Evangelist rating
 
-**Kin Score 28.9** — thin · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 28.9** — thin · rubric 0.25.0 · scored 2026-10-23
 
 | Facet | Score |
 |---|---|
@@ -173,6 +174,8 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | na |
+| Operation Distinctiveness | na |
 
 **Regulatory alignment 11.8** — Horizontal (data, software, accessibility, platform)
 
